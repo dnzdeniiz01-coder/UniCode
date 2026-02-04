@@ -1,0 +1,42 @@
+﻿@model List<UniCode.Models.Message>
+@{
+    ViewBag.Title = "Yönetici Kontrolü";
+}
+
+<div style="padding: 30px; font-family: sans-serif;">
+    <h2 style="color: #1e293b;">👑 Yönetim Paneli</h2>
+    
+
+    <table style="width: 100%; border-collapse: collapse; margin-top: 25px; background: white;">
+        <thead>
+            <tr style="background: #f1f5f9; text-align: left;">
+              
+                <th style="padding: 15px; border: 1px solid #e2e8f0;">Soru</th>
+                <th style="padding: 15px; border: 1px solid #e2e8f0;">Durum / İşlem</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                   
+                    <td style="padding: 15px; border: 1px solid #e2e8f0;">@item.Content</td>
+                    <td style="padding: 15px; border: 1px solid #e2e8f0;">
+                        @if (!item.IsAnswered)
+                        {
+                            <form method="post" action="/Message/Reply">
+                                <input type="hidden" name="messageId" value="@item.Id" />
+                                <input type="text" name="replyText" placeholder="Cevabınızı yazın..." required style="padding: 8px; width: 200px;" />
+                                <button type="submit" style="background: #0891b2; color: white; border: none; padding: 8px 15px; border-radius: 4px; cursor: pointer;">Cevapla</button>
+                            </form>
+                        }
+                        else
+                        {
+                            <span style="color: #16a34a; font-weight: bold;">✅ Cevaplandı</span>
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

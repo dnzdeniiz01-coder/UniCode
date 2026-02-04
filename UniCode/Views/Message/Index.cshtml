@@ -1,0 +1,49 @@
+﻿@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>UniCode Giriş</title>
+</head>
+<body style="background-color: #f3f4f6; font-family: 'Segoe UI', sans-serif;">
+
+    <div style="max-width: 450px; margin: 80px auto; padding: 20px;">
+        <div style="background: white; padding: 40px; border-radius: 20px; box-shadow: 0 15px 35px rgba(0,0,0,0.1);">
+            <h2 style="text-align: center; color: #1e293b; margin-bottom: 30px;">🎓 UniCode Portal</h2>
+
+            <div style="margin-bottom: 30px; padding-bottom: 30px; border-bottom: 2px solid #f1f5f9;">
+                <h4 style="color: #64748b; margin-bottom: 15px;">Öğrenci Girişi</h4>
+                <form method="post" action="/Message/UserLogin">
+                    <input type="email" name="email" placeholder="Gmail adresiniz (gmail.com)" required
+                           style="width: 100%; padding: 12px; border: 1px solid #cbd5e1; border-radius: 8px; margin-bottom: 10px; box-sizing: border-box;" />
+
+                    @if (ViewBag.UserError != null)
+                    {<p style="color:red; font-size:13px; margin: 5px 0;">@ViewBag.UserError</p>}
+
+                    <button type="submit" style="width: 100%; background: #FF1493; color: white; border: none; padding: 12px; border-radius: 8px; cursor: pointer; font-weight: 600;">
+                        Soru Sor / Cevapları Gör
+                    </button>
+                </form>
+            </div>
+
+            <div>
+                <h4 style="color: #64748b; margin-bottom: 15px;">Yönetici Girişi</h4>
+                <form method="post" action="/Message/AdminLogin">
+                    <input type="password" name="password" placeholder="Yönetici Şifresi..." required
+                           style="width: 100%; padding: 12px; border: 1px solid #cbd5e1; border-radius: 8px; margin-bottom: 10px; box-sizing: border-box;" />
+
+                    @if (ViewBag.AdminError != null)
+                    {<p style="color:red; font-size:13px; margin: 5px 0;">@ViewBag.AdminError</p>}
+
+                    <button type="submit" style="width: 100%; background: #4169E1; color: white; border: none; padding: 12px; border-radius: 8px; cursor: pointer; font-weight: 600;">
+                        Yönetim Paneline Gir
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
